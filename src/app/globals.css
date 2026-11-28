@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-cobalt: #0056A4;
+  --color-cobalt-dark: #003F7A;
+  --color-cobalt-light: #0A6FD1;
+  --color-charcoal: #404040;
+  --color-slate-desk: #262626;
+  --color-shadow-black: #030303;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base { html { scroll-behavior: smooth; background-color: #FFFFFF; color: #262626; } }
+
+@utility bg-tech-grid {
+  background-color: #030303;
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(0, 86, 164, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.025) 25%, #030303 25%);
+  background-position: 0 0, 14px 0, 14px 0, 0 0, 0 0;
+  background-size: 100% 100%, 28px 28px, 28px 28px, 28px 28px, 28px 28px;
+}
+
+@layer components {
+  .bd-card { @apply rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm; }
+  .bd-box { @apply rounded-2xl border p-4; }
+  .bd-hero { @apply rounded-3xl bg-tech-grid p-5 text-white shadow-lg; }
+  .bd-pill { @apply rounded-full bg-[#262626] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase; }
+  .bd-inp { @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0056A4] focus:outline-none; }
+  .bd-inp-sm { @apply w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-xs focus:border-[#0056A4] focus:outline-none; }
+  .bd-dark-inp { @apply w-full rounded-xl border border-neutral-700 bg-[#030303] px-3.5 py-2.5 text-sm text-white focus:border-[#0056A4] focus:outline-none; }
+  .bd-btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#0056A4] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#0A6FD1] disabled:opacity-50 transition; }
+  .bd-btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#030303] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#262626] disabled:opacity-50 transition; }
+  .bd-btn-ok { @apply inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white; }
+  .bd-btn-no { @apply inline-flex items-center gap-1 rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white; }
+  .bd-modal { @apply fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4; }
+  .bd-info { @apply rounded-2xl border border-[#0056A4]/30 bg-[#0056A4]/10 p-3 text-xs font-semibold text-[#0056A4]; }
+  .bd-row { @apply flex items-center justify-between gap-2; }
+  .bd-in { @apply inline-flex items-center gap-1.5; }
+  .bd-h2 { @apply text-sm font-extrabold text-[#030303]; }
+  .bd-sub { @apply text-xs text-[#404040]; }
+  .bd-grid2 { @apply grid grid-cols-1 gap-2 sm:grid-cols-2; }
+  .bd-load { @apply min-h-screen flex items-center justify-center bg-[#F5F7FA] text-sm font-semibold; }
+}
+
+.bg-slate-card { background-color: #262626; background-image: radial-gradient(circle at top right, rgba(0, 86, 164, 0.22), transparent 55%); }
+@keyframes float-bot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.animate-bot-float { animation: float-bot 3.2s ease-in-out infinite; }
+.maplibregl-popup-content { border-radius: 14px !important; padding: 10px 14px !important; box-shadow: 0 12px 30px rgba(3, 3, 3, 0.18) !important; border: 1px solid rgba(0, 86, 164, 0.2) !important; }
