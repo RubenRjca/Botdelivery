@@ -36,7 +36,7 @@ export async function authBoot<T extends { authenticated: boolean; csrfToken: st
 ): Promise<T | null> {
   const me = await apiFetch<T>('/api/auth/me');
   setClientCsrfToken(me.csrfToken);
-  if (!me.authenticated || !me.user) { router.replace('/acceso?mode=login'); return null; }
+  if (!me.authenticated || !me.user) { router.replace('/app'); return null; }
   if (me.user.role !== role) { router.replace(`/dashboard/${me.user.role}`); return null; }
   return me;
 }

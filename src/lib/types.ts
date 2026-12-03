@@ -22,6 +22,7 @@ export interface ProfileSummary {
   phone_verified: boolean;
   role: UserRole;
   status: AccountStatus;
+  avatar_url?: string | null;
   last_activity_at: string;
   created_at: string;
 }

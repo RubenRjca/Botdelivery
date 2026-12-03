@@ -54,7 +54,7 @@ export default function MotorizadoDashboardPage() {
       setProfile(me.user); setCourier(me.courier); setRtToken(me.realtimeToken ?? null);
       if (me.courier?.current_lat && me.courier?.current_lng) { setLat(me.courier.current_lat); setLng(me.courier.current_lng); }
       await loadData();
-    } catch { router.replace('/acceso?mode=login'); } finally { setLoading(false); }
+    } catch { router.replace('/app'); } finally { setLoading(false); }
   }, [router, loadData]);
 
   useEffect(() => { void bootstrap(); }, [bootstrap]);

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, MapPin, Minus, Plus, Send, Sparkles, X } from 'lucide-react';
 import { postJson } from '@/lib/client/api-fetch';
 
@@ -18,7 +18,9 @@ const emptyStop = (lat: number, lng: number): StopDraft => ({
 });
 
 export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchantLng, onOrderDispatched }: { enabled: boolean; merchantName: string; merchantLat: number; merchantLng: number; onOrderDispatched: () => void }) {
+  const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
+  const widgetRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [count, setCount] = useState(1);
   const [custom, setCustom] = useState(false);
@@ -52,12 +54,76 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
     } catch (ex) { setErr(ex instanceof Error ? ex.message : 'Error'); } finally { setBusy(false); }
   };
 
+  useEffect(() => {
+    if (!expanded || open) return;
+    const handleOutsidePointer = (e: PointerEvent) => {
+      if (widgetRef.current && !widgetRef.current.contains(e.target as Node)) {
+        if (!enabled) return;
+        reset();
+        setExpanded(false);
+        setOpen(true);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointer);
+  }, [expanded, open, enabled]);
+
+  const handleBotButtonClick = () => {
+    if (!enabled) return;
+    if (open) {
+      setOpen(false);
+      setExpanded(false);
+      return;
+    }
+    if (!expanded) {
+      setExpanded(true);
+    } else {
+      setExpanded(false);
+    }
+  };
+
+  const displayName = merchantName?.trim() || 'Comercio';
+
   return (
     <>
-      <button type="button" onClick={() => { if (!enabled) return; reset(); setOpen(true); }} disabled={!enabled} className={`fixed bottom-20 right-4 z-40 flex items-center gap-3 rounded-full border-2 px-4 py-2.5 shadow-2xl transition md:bottom-6 md:right-6 ${enabled ? 'animate-bot-float border-[#0056A4] bg-[#030303] text-white hover:bg-[#0056A4]' : 'border-neutral-300 bg-neutral-200 text-neutral-500 opacity-75 cursor-not-allowed'}`}>
-        <img src="/brand/isotipo.png" alt="Bot Domicilio" className="h-10 w-10 rounded-full bg-white p-1 object-contain" />
-        <div className="text-left pr-1"><span className="block text-[10px] font-bold uppercase text-blue-300">Bot Asistente</span><span className="block text-sm font-bold">{enabled ? 'Pedir Motorizado' : 'Bot Bloqueado'}</span></div>
-      </button>
+      <div
+        ref={widgetRef}
+        className="fixed bottom-20 right-4 z-50 flex items-center gap-2 md:bottom-6 md:right-6"
+      >
+        {expanded && !open && (
+          <button
+            type="button"
+            onClick={() => {
+              if (!enabled) return;
+              reset();
+              setExpanded(false);
+              setOpen(true);
+            }}
+            className="touch-manipulation rounded-2xl border border-[#0056A4]/30 bg-[#030303] px-4 py-2.5 text-left text-xs font-bold text-white shadow-2xl transition-all duration-200 hover:bg-[#0056A4]"
+          >
+            Hola {displayName} ¿Comenzamos un Chat?
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={handleBotButtonClick}
+          disabled={!enabled}
+          aria-label={enabled ? 'Asistente Bot Domicilio' : 'Bot Bloqueado'}
+          className={`touch-manipulation select-none flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-2xl transition-all duration-200 ${
+            enabled
+              ? 'animate-bot-float border-[#0056A4] bg-[#030303] text-white hover:bg-[#0056A4]'
+              : 'border-neutral-300 bg-neutral-200 text-neutral-500 opacity-75 cursor-not-allowed'
+          }`}
+        >
+          <img
+            src="/brand/isotipo.png"
+            alt="Bot Domicilio"
+            draggable={false}
+            className="pointer-events-none h-10 w-10 rounded-full bg-white p-1 object-contain select-none"
+          />
+        </button>
+      </div>
 
       {open && (
         <div className="bd-modal items-end sm:items-center sm:p-4 backdrop-blur-sm">
