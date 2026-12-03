@@ -51,3 +51,10 @@
 @keyframes float-bot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .animate-bot-float { animation: float-bot 3.2s ease-in-out infinite; }
 .maplibregl-popup-content { border-radius: 14px !important; padding: 10px 14px !important; box-shadow: 0 12px 30px rgba(3, 3, 3, 0.18) !important; border: 1px solid rgba(0, 86, 164, 0.2) !important; }
+
+img, picture, [data-protected-media="true"] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

@@ -56,7 +56,7 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
 
   useEffect(() => {
     if (!expanded || open) return;
-    const handleOutsideClick = (e: MouseEvent) => {
+    const handleOutsidePointer = (e: PointerEvent) => {
       if (widgetRef.current && !widgetRef.current.contains(e.target as Node)) {
         if (!enabled) return;
         reset();
@@ -64,8 +64,8 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
         setOpen(true);
       }
     };
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointer);
   }, [expanded, open, enabled]);
 
   const handleBotButtonClick = () => {
@@ -88,7 +88,7 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
     <>
       <div
         ref={widgetRef}
-        className="fixed bottom-20 right-4 z-40 flex items-center gap-2 md:bottom-6 md:right-6"
+        className="fixed bottom-20 right-4 z-50 flex items-center gap-2 md:bottom-6 md:right-6"
       >
         {expanded && !open && (
           <button
@@ -99,7 +99,7 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
               setExpanded(false);
               setOpen(true);
             }}
-            className="rounded-2xl border border-[#0056A4]/30 bg-[#030303] px-4 py-2.5 text-left text-xs font-bold text-white shadow-2xl transition-all duration-200 hover:bg-[#0056A4]"
+            className="touch-manipulation rounded-2xl border border-[#0056A4]/30 bg-[#030303] px-4 py-2.5 text-left text-xs font-bold text-white shadow-2xl transition-all duration-200 hover:bg-[#0056A4]"
           >
             Hola {displayName} ¿Comenzamos un Chat?
           </button>
@@ -110,7 +110,7 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
           onClick={handleBotButtonClick}
           disabled={!enabled}
           aria-label={enabled ? 'Asistente Bot Domicilio' : 'Bot Bloqueado'}
-          className={`flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-2xl transition-all duration-200 ${
+          className={`touch-manipulation select-none flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-2xl transition-all duration-200 ${
             enabled
               ? 'animate-bot-float border-[#0056A4] bg-[#030303] text-white hover:bg-[#0056A4]'
               : 'border-neutral-300 bg-neutral-200 text-neutral-500 opacity-75 cursor-not-allowed'
@@ -119,7 +119,8 @@ export function MerchantBotWidget({ enabled, merchantName, merchantLat, merchant
           <img
             src="/brand/isotipo.png"
             alt="Bot Domicilio"
-            className="h-10 w-10 rounded-full bg-white p-1 object-contain"
+            draggable={false}
+            className="pointer-events-none h-10 w-10 rounded-full bg-white p-1 object-contain select-none"
           />
         </button>
       </div>
