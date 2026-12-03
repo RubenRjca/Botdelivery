@@ -4,7 +4,7 @@ import { getAuthContext } from '@/lib/auth/session';
 export default async function DashboardRedirectPage() {
   const ctx = await getAuthContext();
   if (!ctx) {
-    redirect('/acceso?mode=login');
+    redirect('/app');
   }
   redirect(`/dashboard/${ctx.profile.role}`);
 }

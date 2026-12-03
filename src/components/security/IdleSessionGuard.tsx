@@ -23,7 +23,7 @@ export function IdleSessionGuard({
     } catch {
       // Proceed to redirect even if session already expired
     }
-    router.replace('/acceso?reason=inactivity');
+    router.replace('/app?reason=inactivity');
   }, [router]);
 
   const resetTimer = useCallback(() => {

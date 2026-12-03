@@ -54,7 +54,7 @@ export default function ClienteDashboardPage() {
       const me = await authBoot<{ authenticated: boolean; csrfToken: string; realtimeToken?: string; user: ProfileSummary }>('cliente', router);
       if (!me) return;
       setProfile(me.user); setRtToken(me.realtimeToken ?? null); await loadData();
-    } catch { router.replace('/acceso?mode=login'); } finally { setLoading(false); }
+    } catch { router.replace('/app'); } finally { setLoading(false); }
   }, [router, loadData]);
 
   useEffect(() => { void bootstrap(); }, [bootstrap]);

@@ -41,7 +41,7 @@ export default function AdminDashboardPage() {
       const me = await authBoot<{ authenticated: boolean; csrfToken: string; realtimeToken?: string; user: ProfileSummary }>('admin', router);
       if (!me) return;
       setProfile(me.user); setRtToken(me.realtimeToken ?? null); await loadOverview();
-    } catch { router.replace('/acceso?mode=login'); } finally { setLoading(false); }
+    } catch { router.replace('/app'); } finally { setLoading(false); }
   }, [router, loadOverview]);
 
   useEffect(() => { void bootstrap(); }, [bootstrap]);

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertTriangle, CheckCircle2, Eye, Lock, MapPin, PackageCheck, ShieldAlert, Store } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, Home, Lock, MapPin, PackageCheck, ShieldAlert, Store } from 'lucide-react';
 import { apiFetch, authBoot, postJson } from '@/lib/client/api-fetch';
 import { getRealtimeClient } from '@/lib/supabase/client';
 import { DashboardShell } from '@/components/layout/DashboardShell';
@@ -34,7 +34,7 @@ export default function ComercioDashboardPage() {
         setF((p) => ({ ...p, businessName: m.business_name, category: m.category, writtenAddress: m.written_address || '', latitude: m.latitude ?? p.latitude, longitude: m.longitude ?? p.longitude, mapLink: m.map_link || '', pagoMovilBank: m.pago_movil_bank || 'Banesco', pagoMovilPhone: m.pago_movil_phone || '', bankTransferInfo: m.bank_transfer_info || '' }));
       }
       await loadOrders();
-    } catch { router.replace('/acceso?mode=login'); } finally { setLoading(false); }
+    } catch { router.replace('/app'); } finally { setLoading(false); }
   }, [router, loadOrders]);
 
   useEffect(() => { void bootstrap(); }, [bootstrap]);
@@ -58,7 +58,52 @@ export default function ComercioDashboardPage() {
   if (loading || !profile || !merchant) return <div className="bd-load">Cargando Panel Comercio...</div>;
 
   return (
-    <DashboardShell profile={profile} roleLabel="Comercio Aliado" onProfileRefresh={bootstrap}>
+    <DashboardShell
+      profile={profile}
+      roleLabel="Comercio Aliado"
+      onProfileRefresh={bootstrap}
+      menuItems={
+        <>
+          <a
+            href="#sede-gps"
+            className="flex items-center gap-2.5 rounded-2xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-xs font-bold text-[#030303] hover:bg-neutral-100 transition"
+          >
+            <Store className="h-4 w-4 text-[#0056A4]" />
+            Sede GPS &amp; Pago Móvil
+          </a>
+          <a
+            href="#despachos-comercio"
+            className="flex items-center gap-2.5 rounded-2xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-xs font-bold text-[#030303] hover:bg-neutral-100 transition"
+          >
+            <PackageCheck className="h-4 w-4 text-[#0056A4]" />
+            Despachos &amp; Comprobantes ({orders.length})
+          </a>
+          <div className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-xs font-bold">
+            <span className="text-[#404040]">Estado del Bot</span>
+            <span className={botOn ? 'text-emerald-600' : 'text-amber-600'}>
+              {botOn ? 'ACTIVO' : 'PENDIENTE'}
+            </span>
+          </div>
+        </>
+      }
+      bottomNav={
+        <nav
+          aria-label="Navegación Comercio"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-neutral-200 bg-white/95 backdrop-blur-md"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-around py-2">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="flex flex-col items-center gap-0.5 px-4 py-1 text-[#0056A4]"
+            >
+              <Home className="h-5 w-5" />
+              <span className="text-[11px] font-bold">Home</span>
+            </button>
+          </div>
+        </nav>
+      }
+    >
       <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-4">
         <div className="md:col-span-2 bd-hero bd-row">
           <div>
@@ -89,8 +134,8 @@ export default function ComercioDashboardPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <form onSubmit={(e) => { e.preventDefault(); setSaving(true); void run(async () => { const r = await postJson<{ merchant: MerchantInfo }>('/api/merchant/profile', f, 'PATCH'); setMerchant(r.merchant); setMsg('Sede y Pago Móvil guardados.'); }).finally(() => setSaving(false)); }} className="lg:col-span-5 bd-card space-y-3 h-fit">
+      <div id="despachos-comercio" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <form id="sede-gps" onSubmit={(e) => { e.preventDefault(); setSaving(true); void run(async () => { const r = await postJson<{ merchant: MerchantInfo }>('/api/merchant/profile', f, 'PATCH'); setMerchant(r.merchant); setMsg('Sede y Pago Móvil guardados.'); }).finally(() => setSaving(false)); }} className="lg:col-span-5 bd-card space-y-3 h-fit">
           <div className="bd-row"><h2 className="bd-h2 bd-in"><Store className="h-4 w-4 text-[#0056A4]" /> Sede GPS & Pago</h2>{merchant.is_profile_complete && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}</div>
           <div className="grid grid-cols-2 gap-2">{inp('businessName', 'Nombre comercial')}{inp('category', 'Rubro')}</div>
           {inp('writtenAddress', 'Dirección exacta')}
