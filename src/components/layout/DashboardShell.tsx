@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Camera, CheckCircle2, LogOut, Menu, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { apiFetch } from '@/lib/client/api-fetch';
+import { AssistantBotWidget } from '@/components/bot/AssistantBotWidget';
 import type { ProfileSummary } from '@/lib/types';
 
 function UserAvatar({
@@ -188,6 +189,10 @@ export function DashboardShell({
       </main>
 
       {bottomNav}
+
+      {(profile.role === 'cliente' || profile.role === 'comercio' || profile.role === 'motorizado') && (
+        <AssistantBotWidget userName={profile.full_name} role={profile.role} />
+      )}
 
       <footer className={`border-t bg-white py-3 text-xs text-[#404040] ${bottomNav ? 'mb-16' : ''}`}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
