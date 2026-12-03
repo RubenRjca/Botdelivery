@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister';
+import { PwaStandaloneDetector } from '@/components/pwa/PwaStandaloneDetector';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -40,6 +41,7 @@ export default function RootLayout({
     <html lang="es" className={plusJakarta.variable}>
       <body className="font-sans antialiased bg-white text-[#262626] selection:bg-[#0056A4] selection:text-white">
         {children}
+        <PwaStandaloneDetector />
         <ServiceWorkerRegister />
       </body>
     </html>

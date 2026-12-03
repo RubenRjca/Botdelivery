@@ -19,7 +19,7 @@ export async function createSupabaseServerClient() {
             cookieStore.set(name, value, {
               ...options,
               httpOnly: true,
-              sameSite: 'strict',
+              sameSite: 'lax',
               secure: isProd,
               path: '/',
             });
